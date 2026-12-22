@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Proposed Six-Criterion Scoring Rubric for AI Hackathon Projects",
+  "reference_paper": {
+    "title": "Designing Scoring Rubrics for Judging AI Hackathon Projects: A Practitioner's Position Paper",
+    "author": "Ihor Khrypchenko",
+    "orcid": "0009-0007-4064-1434",
+    "doi": "10.2139/ssrn.7811338",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7811338"
+  },
+  "design_principles": [
+    {
+      "id": "P1",
+      "name": "Few, weighted criteria aligned with the event's purpose",
+      "summary": "Use four to six criteria with explicit weights aligned to what the event rewards; merge overlapping criteria and replace unobservable criteria with concrete evidence requirements."
+    },
+    {
+      "id": "P2",
+      "name": "Anchored levels, coarse scales",
+      "summary": "Describe score levels in observable behavioral terms. Use a 5-point scale with explicit anchors at 1, 3, and 5 (and intermediate levels 2 and 4) rather than unanchored 11-point scales."
+    },
+    {
+      "id": "P3",
+      "name": "AI-specific evidence requirements",
+      "summary": "Require submission evidence that a demo alone cannot show: output quality evaluation (even a small test set with reported results), model failure/unavailability handling, external data flows, and live vs. scripted demo disclosure."
+    },
+    {
+      "id": "P4",
+      "name": "Process safeguards against noise",
+      "summary": "Assign at least three judges per project, calibrate judges on two or three reference submissions, standardize per-judge scores (z-scores) before aggregation, resolve large disagreements with a second review, and monitor agreement via intraclass correlation (ICC)."
+    },
+    {
+      "id": "P5",
+      "name": "Feedback tied to criteria",
+      "summary": "Require one or two sentences of evidence-based justification per criterion so teams receive actionable feedback and judges cannot assign arbitrary scores."
+    }
+  ],
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "anchored_levels": [
+      1,
+      3,
+      5
+    ],
+    "intermediate_levels": [
+      2,
+      4
+    ],
+    "note": "Levels 2 and 4 are used for submissions falling between adjacent anchors. Missing required evidence is scored at the lower anchor."
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "key": "problem_and_user_value",
+      "name": "Problem and user value",
+      "weight": 0.2,
+      "anchors": {
+        "1": "Problem unclear or generic; no identifiable user",
+        "3": "Plausible problem and user; value asserted",
+        "5": "Specific user and problem; evidence of need (e.g., user conversations, data)"
+      },
+      "required_submission_evidence": null
+    },
+    {
+      "id": 2,
+      "key": "working_system",
+      "name": "Working system",
+      "weight": 0.2,
+      "anchors": {
+        "1": "Demo is mock-ups or scripted; core flow does not run",
+        "3": "Core flow works in a controlled demo",
+        "5": "Judges can run it or see it run live on new input; setup is documented"
+      },
+      "required_submission_evidence": "State whether the demonstration is live, recorded, or scripted, and provide setup instructions or hosted access."
+    },
+    {
+      "id": 3,
+      "key": "ai_engineering_and_evaluation",
+      "name": "AI engineering and evaluation",
+      "weight": 0.2,
+      "anchors": {
+        "1": "Single prompt to a model API; no evidence of output quality",
+        "3": "Some prompt or retrieval design; informal examples",
+        "5": "Systematic design (retrieval, tools, constraints) and a small, reported evaluation of output quality"
+      },
+      "required_submission_evidence": "Short description of how output quality was checked and the reported results."
+    },
+    {
+      "id": 4,
+      "key": "reliability_safety_and_data_handling",
+      "name": "Reliability, safety and data handling",
+      "weight": 0.15,
+      "anchors": {
+        "1": "No handling of wrong or unavailable model output; data flows unclear",
+        "3": "Basic error handling; data flows described",
+        "5": "Graceful handling of model errors; clear data minimization; risks named with mitigations"
+      },
+      "required_submission_evidence": "List of external services that receive user data and how model errors or unavailability are handled."
+    },
+    {
+      "id": 5,
+      "key": "technical_quality",
+      "name": "Technical quality",
+      "weight": 0.15,
+      "anchors": {
+        "1": "Code hard to follow; no structure",
+        "3": "Reasonable structure and readability",
+        "5": "Clean, idiomatic, tested where it matters"
+      },
+      "required_submission_evidence": null
+    },
+    {
+      "id": 6,
+      "key": "originality",
+      "name": "Originality",
+      "weight": 0.1,
+      "anchors": {
+        "1": "Re-implementation of a common demo",
+        "3": "New combination or application",
+        "5": "Genuinely new approach or insight"
+      },
+      "required_submission_evidence": null
+    }
+  ],
+  "aggregation_procedure": [
+    {
+      "step": 1,
+      "name": "Assignment",
+      "description": "Assign each project to at least three judges, balancing apparent quality across batches and avoiding conflicts of interest."
+    },
+    {
+      "step": 2,
+      "name": "Calibration",
+      "description": "All judges score the same two or three reference submissions and compare scores against anchors before evaluating their batch."
+    },
+    {
+      "step": 3,
+      "name": "Independent scoring",
+      "description": "Judges score each criterion independently and write one or two sentences of justification per criterion."
+    },
+    {
+      "step": 4,
+      "name": "Weighted score per judge",
+      "description": "Compute s(i,j) = sum_k w_k * score(i,j,k) for project i and judge j."
+    },
+    {
+      "step": 5,
+      "name": "Normalization",
+      "description": "Standardize per judge: z(i,j) = (s(i,j) - m(j)) / d(j) using each judge's batch mean m(j) and standard deviation d(j). For very small batches, report both raw and normalized rankings."
+    },
+    {
+      "step": 6,
+      "name": "Aggregation",
+      "description": "Compute each project's final score as the mean of its standardized scores across assigned judges."
+    },
+    {
+      "step": 7,
+      "name": "Disagreement check",
+      "description": "Flag projects with a large range of standardized scores across judges for an additional review rather than averaging disagreements away."
+    },
+    {
+      "step": 8,
+      "name": "Reporting",
+      "description": "Compute and publish an inter-rater agreement statistic such as intraclass correlation (ICC) after the event."
+    }
+  ],
+  "judge_guidance": [
+    "Score the evidence in front of you, not the potential of the idea.",
+    "Use the anchors; if a project falls between two anchors, use the intermediate level (2 or 4).",
+    "Score all criteria for one project before moving on, and write the justification at the same time.",
+    "Re-read the anchors after every five projects to counter drift.",
+    "Do not reward technologies by name: using a large model is not by itself evidence of engineering quality.",
+    "Distinguish live demos from recorded or scripted ones, and state which you saw.",
+    "Declare any conflict of interest and skip the project.",
+    "Keep feedback specific, respectful, and tied to the criteria."
+  ],
+  "event_adaptations": {
+    "engineering_craft": "Give the event-specific technical constraint its own heavily weighted criterion; merge criteria 3 and 4 into a single engineering-quality criterion when AI components are optional.",
+    "production_oriented_ai": "Assign the highest weights to criteria 3 and 4, require judges to see the system run on new input for criterion 2, and evaluate business potential only via concrete evidence such as named users or pilots.",
+    "learning_oriented": "Retain the six criteria while increasing weights on originality and problem framing, publish anchors and a worked example in advance, and treat written criterion-tied feedback as the primary deliverable."
+  },
+  "worked_example": {
+    "note": "Hypothetical worked example from Section 5.2 of the paper (public-transport rules assistant).",
+    "scores": {
+      "problem_and_user_value": 3,
+      "working_system": 5,
+      "ai_engineering_and_evaluation": 4,
+      "reliability_safety_and_data_handling": 3,
+      "technical_quality": 3,
+      "originality": 2
+    },
+    "weighted_score": 3.5
+  }
+}
