@@ -1,5 +1,7 @@
 # AI Hackathon Scoring Rubric
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25538550.svg)](https://doi.org/10.5281/zenodo.25538550)
+
 A practitioner-oriented, behaviorally anchored scoring rubric and judging protocol for evaluating AI hackathon submissions. This repository is the open-source companion artifact to *"Designing Scoring Rubrics for Judging AI Hackathon Projects: A Practitioner's Position Paper"* (DOI: [10.2139/ssrn.7811338](https://doi.org/10.2139/ssrn.7811338)).
 
 ## What Is Included
